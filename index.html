@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="ironWILL POPIA training platform for employee compliance and cybersecurity awareness." />
+  <title>ironWILL POPI App</title>
+
+  <link rel="preload" href="styles.css" as="style" onload="this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="styles.css"></noscript>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">
+    Skip to main content
+  </a>
+
+  <div id="login-screen" class="login-screen-wrapper hidden">
+    <div class="login-container">
+      <div class="login-card">
+        <p class="login-eyebrow">Training platform</p>
+        <h1 class="login-title">ironWILL POPIA</h1>
+        <p class="login-subtitle">Employee Compliance Training</p>
+        <p id="login-role-summary" class="login-role-summary">Select a role and sign in with the demo account that matches it.</p>
+
+        <form id="login-form" class="login-form" novalidate>
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" required placeholder="you@company.co.za">
+          </div>
+
+          <div class="form-group">
+            <label for="role">Role</label>
+            <select id="role" name="role" required>
+              <option value="learner">Learner</option>
+              <option value="hr-manager">HR Manager</option>
+              <option value="sdf">SDF</option>
+              <option value="admin">Admin</option>
+              <option value="facilitator">Facilitator</option>
+            </select>
+          </div>
+
+          <div class="form-group password-group">
+            <label for="password">Password</label>
+            <div class="password-field-wrapper">
+              <input id="password" name="password" type="password" required placeholder="••••••••">
+              <button id="show-password-toggle" type="button" class="password-toggle-button">Show</button>
+            </div>
+          </div>
+
+          <div class="form-actions-row">
+            <label class="checkbox-label">
+              <input id="remember-me" type="checkbox">
+              Remember email
+            </label>
+            <button id="forgot-password" type="button" class="secondary-button">
+              Forgot password?
+            </button>
+          </div>
+
+          <button type="submit" class="primary-button login-submit-button">
+            Sign in
+          </button>
+
+          <p class="login-note">Demo accounts available for each role. Use the selected role to sign in.</p>
+          <div class="login-credentials">
+            <p><strong>Demo credentials</strong></p>
+            <ul>
+              <li>Learner: <code>alice.learner@ironwillpopi.co.za</code> / <code>learner123</code></li>
+              <li>HR Manager: <code>ben.hr@ironwillpopi.co.za</code> / <code>hrmanager123</code></li>
+              <li>SDF: <code>sam.sdf@ironwillpopi.co.za</code> / <code>sdf123</code></li>
+              <li>Admin: <code>admin@ironwillpopi.co.za</code> / <code>admin123</code></li>
+              <li>Facilitator: <code>felicia.facilitator@ironwillpopi.co.za</code> / <code>facilitator123</code></li>
+            </ul>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand sidebar-brand" href="#main-content">ironWILL POPIA</a>
+      <nav class="sidebar-nav" aria-label="Primary navigation">
+        <a href="#home" data-section="home">Home</a>
+        <a href="#dashboard" data-section="dashboard">Dashboard</a>
+        <a href="#training-progress" data-section="training-progress">Progress</a>
+        <a href="#training-modules" data-section="training-modules">Modules</a>
+        <a href="#why-popai" data-section="why-popai">Why POPIA</a>
+      </nav>
+      <div class="sidebar-footer">
+        <span id="sidebar-user-display" class="user-display"></span>
+        <span id="sidebar-user-role" class="user-role-display"></span>
+        <button id="logout-button" type="button" class="logout-button">Logout</button>
+      </div>
+    </aside>
+
+    <div class="content-shell">
+      <header class="topbar">
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="sr-only">Toggle navigation</span>
+          <span aria-hidden="true">☰</span>
+        </button>
+        <div class="topbar-brand">ironWILL POPIA</div>
+        <button id="theme-toggle-button" type="button" class="theme-toggle-button" aria-label="Switch between light and dark theme">🌙</button>
+        <div class="topbar-user topbar-user-mobile">
+          <span id="user-display" class="user-display"></span>
+          <span id="topbar-user-role" class="user-role-display"></span>
+          <button id="mobile-logout-button" type="button" class="logout-button">Logout</button>
+        </div>
+      </header>
+
+      <div id="mobile-nav" class="mobile-nav" aria-hidden="true">
+        <nav class="mobile-nav-list" aria-label="Mobile primary navigation">
+          <a href="#home" data-section="home">Home</a>
+          <a href="#dashboard" data-section="dashboard">Dashboard</a>
+          <a href="#training-progress" data-section="training-progress">Progress</a>
+          <a href="#training-modules" data-section="training-modules">Modules</a>
+          <a href="#why-popai" data-section="why-popai">Why POPIA</a>
+          <a href="#dashboard" data-section="dashboard" class="mobile-nav-action">Review dashboard</a>
+          <a href="#dashboard" data-section="dashboard" class="mobile-nav-action">Back to content</a>
+        </nav>
+      </div>
+
+      <main id="main-content" class="site-main main-content-hidden">
+    <section id="home" class="site-hero main-section">
+      <div class="hero-copy-block">
+        <p class="eyebrow">Training platform</p>
+        <h1>ironWILL POPIA Training Platform</h1>
+
+        <p class="hero-copy">
+          Employee compliance and cybersecurity awareness training.
+        </p>
+
+        <p class="hero-copy">
+          POPIA (Protection of Personal Information Act) ensures personal data is collected, processed and stored lawfully. This platform helps employees understand their role in protecting client and staff information.
+        </p>
+
+        <p class="hero-copy">
+          Follow a guided learning path with step-by-step lessons, checklists, and completion milestones to earn your POPIA readiness certificate.
+        </p>
+
+        <div id="role-access-message" class="role-access-message"></div>
+        <div class="hero-actions">
+          <button id="start-training" type="button" aria-label="Start POPIA training" class="primary-button">
+            Start Training
+          </button>
+          <button id="resume-learning" type="button" class="secondary-button hidden" aria-label="Resume your last lesson">
+            Resume Learning
+          </button>
+          <button id="reset-progress" type="button" class="secondary-button">
+            Reset Progress
+          </button>
+        </div>
+      </div>
+
+      <div class="status-grid">
+        <div class="status-card">
+          <p class="status-value" id="module-count">4</p>
+          <p>Modules</p>
+        </div>
+        <div class="status-card">
+          <p class="status-value" id="completed-count">0</p>
+          <p>Complete</p>
+        </div>
+        <div class="status-card">
+          <p class="status-value" id="learning-time">~52 min</p>
+          <p>Learning time</p>
+        </div>
+      </div>
+
+        <div class="home-feature-grid">
+        <button type="button" class="home-feature-card card" data-action="start" aria-label="Launch your training">
+          <div class="feature-icon feature-icon-training" aria-hidden="true">🚀</div>
+          <div>
+            <h3>Launch your training</h3>
+            <p>Jump straight into the first module and see your progress update instantly.</p>
+          </div>
+        </button>
+        <button type="button" class="home-feature-card card" data-action="dashboard" aria-label="Track your readiness">
+          <div class="feature-icon feature-icon-track" aria-hidden="true">📊</div>
+          <div>
+            <h3>Track your readiness</h3>
+            <p>Monitor completion, outstanding tasks, and your compliance score in one place.</p>
+          </div>
+        </button>
+        <button type="button" class="home-feature-card card" data-action="why-popai" aria-label="Support and guidance">
+          <div class="feature-icon feature-icon-support" aria-hidden="true">🛡️</div>
+          <div>
+            <h3>Support and guidance</h3>
+            <p>Get help with POPIA terminology, role responsibilities, and next steps for your team.</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <section id="training-progress" class="section main-section" aria-labelledby="training-progress-heading">
+      <div class="progress-card card">
+        <div class="progress-card-header">
+          <div>
+            <p class="eyebrow">Current path</p>
+            <h2 id="training-progress-heading">Learning progress</h2>
+          </div>
+          <span class="status-badge" id="completion-badge">Getting started</span>
+        </div>
+
+        <div class="progress-metrics">
+          <div>
+            <p class="metric-value" id="compliance-rate">0%</p>
+            <p>Compliance rate</p>
+          </div>
+          <div>
+            <p class="metric-value" id="outstanding-count">2</p>
+            <p>Outstanding modules</p>
+          </div>
+          <div>
+            <p class="metric-value" id="action-status">Needs attention</p>
+            <p>Status</p>
+          </div>
+        </div>
+
+        <p class="progress-copy">Complete each POPIA module in sequence to build compliance skills and generate business reports.</p>
+
+        <div class="progress-bar-shell" aria-hidden="true">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+
+        <p id="progress-text" class="progress-copy">0 of 2 modules complete</p>
+
+        <div class="business-actions">
+          <button id="export-report" type="button" class="action-button">Export report</button>
+          <button id="export-report-word" type="button" class="action-button">Export (Word)</button>
+          <button id="print-report" type="button" class="action-button">Print report</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section dashboard-section main-section" aria-labelledby="dashboard-heading">
+      <div class="dashboard-grid">
+        <div class="dashboard-card card dashboard-summary-card">
+          <div class="dashboard-card-header">
+            <div>
+              <p class="eyebrow">Executive summary</p>
+              <h2 id="dashboard-summary-heading">Business readiness</h2>
+            </div>
+            <div class="dashboard-card-statuses">
+              <span class="status-badge">Top priority</span>
+              <span id="dashboard-completion-badge" class="status-badge hidden">Certified</span>
+            </div>
+          </div>
+
+          <div class="dashboard-summary-grid">
+            <div class="dashboard-metric">
+              <p class="metric-value" id="dashboard-score">0%</p>
+              <p>Readiness score</p>
+            </div>
+            <div class="dashboard-metric">
+              <p class="metric-value" id="dashboard-action-remaining">0</p>
+              <p>Remaining actions</p>
+            </div>
+            <div class="dashboard-metric">
+              <p class="metric-value" id="dashboard-focus">High</p>
+              <p>Operational focus</p>
+            </div>
+          </div>
+
+          <p id="dashboard-action-text" class="dashboard-copy">Focus your team on the next training milestone to close compliance gaps.</p>
+          <p id="next-module-copy" class="dashboard-copy">Next lesson: Start the first module to unlock your compliance path.</p>
+
+          <div class="dashboard-actions">
+            <button id="dashboard-review" type="button" class="action-button">Review modules</button>
+            <button id="dashboard-export" type="button" class="action-button">Export operational report</button>
+            <button id="dashboard-export-word" type="button" class="action-button">Export (Word)</button>
+            <button id="dashboard-certificate-button" type="button" class="action-button hidden">Download certificate</button>
+            <button id="dashboard-email-preview-button" type="button" class="action-button hidden">Preview email</button>
+            <button id="dashboard-certificate-pdf-button" type="button" class="action-button hidden">Export PDF certificate</button>
+          </div>
+          <div class="dashboard-role-summary">
+            <h3>Recommended roles</h3>
+            <ul class="role-permissions-list">
+              <li><strong>Learner</strong> — Complete modules + assessments</li>
+              <li><strong>HR Manager</strong> — View reports</li>
+              <li><strong>SDF</strong> — Track compliance</li>
+              <li><strong>Admin</strong> — Manage content/users</li>
+              <li><strong>Facilitator</strong> — Moderate sessions</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="dashboard-card card">
+          <div class="dashboard-card-header">
+            <div>
+              <p class="eyebrow">Enterprise view</p>
+              <h2 id="dashboard-heading">Operational dashboard</h2>
+            </div>
+            <span class="status-badge">Business</span>
+          </div>
+
+          <div class="dashboard-metrics">
+            <div class="dashboard-metric">
+              <p class="metric-value" id="dashboard-completion-rate">0%</p>
+              <p>Completion rate</p>
+            </div>
+            <div class="dashboard-metric">
+              <p class="metric-value" id="dashboard-average-time">0 min</p>
+              <p>Average module time</p>
+            </div>
+            <div>
+              <p class="metric-value" id="dashboard-risk-level">High</p>
+              <p>Risk level</p>
+            </div>
+          </div>
+
+          <p class="dashboard-copy">The dashboard helps business leaders monitor adoption, compliance progress, and the next operational actions.</p>
+
+          <p id="dashboard-certificate" class="dashboard-certificate hidden">Congratulations! You have earned the ironWILL POPIA Readiness Certificate.</p>
+        </div>
+
+        <div class="dashboard-card card">
+          <div class="dashboard-card-header">
+            <div>
+              <p class="eyebrow">Activity log</p>
+              <h3>Recent training activity</h3>
+            </div>
+          </div>
+
+          <ul id="dashboard-activity-list" class="activity-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="training-modules" class="section main-section" aria-labelledby="training-modules-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="training-modules-heading">Training Modules</h2>
+          <p>Pick a module to begin the next lesson.</p>
+        </div>
+        <div class="search-wrapper">
+          <label for="module-search" class="sr-only">Search modules</label>
+          <input id="module-search" type="search" placeholder="Search modules..." class="search-input">
+        </div>
+      </div>
+      <div id="module-list" class="modules-grid"></div>
+    </section>
+
+    <section id="why-popai" class="section info-section main-section" aria-labelledby="why-popai-heading">
+      <div class="card">
+        <h2 id="why-popai-heading">Why POPIA Matters</h2>
+
+        <p>
+          Protecting personal information builds trust with customers and avoids costly compliance breaches. Every employee plays a role in keeping data safe and following the rules.
+        </p>
+
+        <ul class="info-list">
+          <li>Understand your responsibilities for handling personal information.</li>
+          <li>Recognise common threats and how to respond.</li>
+          <li>Support a culture of privacy and security across the business.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+    </div>
+  </div>
+
+  <div id="module-modal" class="module-modal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="module-modal-title">
+    <div class="module-modal-panel">
+      <div id="module-modal-content"></div>
+    </div>
+    <div class="module-modal-backdrop"></div>
+  </div>
+
+  <div id="password-reset-modal" class="module-modal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="password-reset-title">
+    <div class="module-modal-panel">
+      <div class="module-modal-header">
+        <div>
+          <span class="module-status">Security</span>
+          <h2 id="password-reset-title">Reset password</h2>
+          <p class="module-description">Reset your password securely with email verification and OTP.</p>
+        </div>
+        <button id="password-reset-close" type="button" class="modal-close-button" aria-label="Close reset dialog">×</button>
+      </div>
+      <div class="password-reset-content">
+        <div class="form-group">
+          <label for="reset-email">Registered email</label>
+          <input id="reset-email" type="email" placeholder="you@company.co.za">
+        </div>
+        <button id="send-otp-button" type="button" class="action-button">Send OTP</button>
+        <div id="otp-section" class="hidden">
+          <div class="form-group">
+            <label for="reset-otp">Enter OTP</label>
+            <input id="reset-otp" type="text" placeholder="123456">
+          </div>
+          <div class="form-group">
+            <label for="new-password">New password</label>
+            <input id="new-password" type="password" placeholder="••••••••">
+          </div>
+          <button id="reset-password-submit" type="button" class="action-button">Reset password</button>
+        </div>
+        <p id="password-reset-message" class="progress-copy"></p>
+      </div>
+    </div>
+    <div class="module-modal-backdrop"></div>
+  </div>
+
+  <div id="email-preview-modal" class="module-modal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="email-preview-title">
+    <div class="module-modal-panel">
+      <div class="module-modal-header">
+        <div>
+          <span class="module-status">Email preview</span>
+          <h2 id="email-preview-title">Certificate email template</h2>
+          <p class="module-description">Preview the message before sharing your POPIA certificate.</p>
+        </div>
+        <button id="email-preview-close" type="button" class="modal-close-button" aria-label="Close preview">×</button>
+      </div>
+      <div class="email-preview-content">
+        <div class="email-preview-field">
+          <strong>Subject</strong>
+          <p id="email-preview-subject"></p>
+        </div>
+        <div class="email-preview-field">
+          <strong>Message</strong>
+          <pre id="email-preview-body"></pre>
+        </div>
+        <div class="module-modal-actions">
+          <button id="email-preview-open-button" type="button" class="action-button">Open mail client</button>
+          <button id="email-preview-copy-button" type="button" class="action-button">Copy email text</button>
+        </div>
+      </div>
+    </div>
+    <div class="module-modal-backdrop"></div>
+  </div>
+
+  <div id="certificate-print-area" class="certificate-print-area hidden" aria-hidden="true">
+    <div class="certificate-print-card" id="certificate-print-card"></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-heading">Need help?</p>
+        <p class="support-copy">Contact the POPIA support team for guidance on training and compliance.</p>
+      </div>
+      <div class="support-contact">
+        <p><strong>Email:</strong> support@ironwillpopi.co.za</p>
+        <p><strong>Phone:</strong> +27 11 123 4567</p>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
